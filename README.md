@@ -1,28 +1,25 @@
-# ClimaGestão — MVP de apresentação
+# Gestão Clara — demonstração de gestão empresarial
 
-Protótipo web de um sistema de gestão para empresas de instalação e manutenção de ar-condicionado.
+Aplicação estática em HTML, CSS e JavaScript puro para organizar dados e rotinas de diferentes tipos de empresa. O nome provisório do produto e as configurações padrão ficam centralizados em `js/data-store.js`.
 
-## Estrutura
+## Executar
 
-- `index.html` — login
-- `cadastro.html` — cadastro da empresa e responsável
-- `dashboard.html` — dashboard do sistema
-- `css/style.css` — estilos do dashboard
-- `css/auth.css` — estilos de login/cadastro
-- `js/script.js` — navegação, modal de OS e calendário
-- `js/auth.js` — autenticação local e cadastro
-- `js/dashboard.js` — personalização da dashboard e logout
-- `js/data-store.js` — acesso centralizado às contas e aos dados isolados da demonstração
-- `js/clients.js` — cadastro, consulta, edição, exclusão e busca de clientes
+Abra `index.html` em um navegador ou publique a pasta no GitHub Pages. Não há etapa de build nem dependências de framework. A demonstração pode ser acessada pelo botão **Conhecer a demonstração**.
 
-## Fluxo de conta e demonstração
+O ZIP desta entrega contém os arquivos da aplicação que foram revisados ou substituídos. Ao mesclar no clone do repositório, extraia sobre a raiz e preserve configurações existentes, como `.github/workflows`.
 
-1. Abra `index.html`.
-2. Para uma conta própria, use `Criar conta grátis`, cadastre os dados e entre pela tela de login.
-3. Uma conta nova começa com `clients: []`; seus clientes ficam vinculados à conta no navegador.
-4. Para apresentação, use `Entrar na demonstração`; os clientes fictícios ficam em um armazenamento separado.
-5. No módulo Clientes, cadastre, consulte, edite, exclua e busque os contatos. O total também aparece no dashboard.
+## Módulos
 
-## Importante
+- **Contatos:** cadastro, consulta, edição, exclusão, pesquisa e categorias configuráveis.
+- **Catálogo:** produtos, serviços, materiais, recursos e outros itens, com categoria, código, unidade e preço.
+- **Operações:** fluxos como pedidos, projetos, atendimentos e processos, com tipos e status editáveis.
+- **Tarefas e agenda:** calendário, responsável, prioridade, situação e vínculos opcionais com contatos e operações.
+- **Financeiro:** receitas, despesas, contas a receber e pagar, categoria, vencimento e situação.
+- **Relatórios:** gráficos e consolidações calculados a partir dos lançamentos e operações existentes.
+- **Configurações:** dados da empresa, módulos habilitados e vocabulário ajustável.
 
-Esta autenticação é somente para protótipo. Os dados ficam no navegador e a senha é armazenada localmente. Para produção, a autenticação deve ser migrada para um backend com banco de dados, hash de senha, sessão/token, recuperação de senha e controle de acesso. A camada `data-store.js` centraliza o acesso atual para facilitar essa migração.
+## Dados e compatibilidade
+
+`js/data-store.js` centraliza o acesso às coleções por conta. Diferentes contas cadastradas usam espaços separados no LocalStorage, associados ao e-mail de acesso; a demonstração mantém seu próprio espaço. Dados antigos de `clients` são migrados para `contacts` na leitura, preservando os registros existentes. O segmento da empresa é informativo; não liga regras nem módulos automaticamente.
+
+Esta é uma demonstração front-end: os dados ficam no navegador e não são sincronizados entre dispositivos. A autenticação e a senha armazenada localmente não são seguras para produção. Para uso real, será necessário migrar autenticação, autorização e persistência para um backend com proteção adequada.
