@@ -1,446 +1,63 @@
 <!doctype html>
 <html lang="pt-BR">
-
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width,initial-scale=1">
-    <title>ClimaGestão — Dashboard</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="css/style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f4f6fb">
+  <title>Gestão Clara — Painel</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/data-store.js"></script>
+  <script>if (!window.AccountStore.hasSession()) window.location.replace('index.html');</script>
 </head>
-
 <body>
-    <script src="js/data-store.js"></script>
-    <script>if (!window.AccountStore.hasSession()) { window.location.replace("index.html"); }</script>
-    <div class="app">
-        <aside class="sidebar" id="sidebar">
-            <div class="brand">
-                <div class="brand-mark"></div>
-                <div><span>GESTÃO INTELIGENTE</span></div>
-            </div>
-            <div class="company" id="companyProfile">
-                <div class="avatar" id="companyAvatar">EM</div>
-                <div><b id="companyName">Empresa</b><small id="companyDocument">CNPJ não informado</small>
-                </div><button title="Dados da empresa">⌄</button>
-            </div>
-            <nav>
-                <a class="nav-item active" data-page="dashboard"><span class="ico">⌂</span>Dashboard</a><a
-                    class="nav-item" data-page="clientes"><span class="ico">♙</span>Clientes</a><a class="nav-item"
-                    data-page="equipamentos"><span class="ico">❄</span>Equipamentos</a><a class="nav-item"
-                    data-page="os"><span class="ico">▤</span>Ordens de serviço <em>4</em></a><a class="nav-item"
-                    data-page="agenda"><span class="ico">□</span>Agenda</a><a class="nav-item"
-                    data-page="financeiro"><span class="ico">R$</span>Financeiro</a>
-            </nav>
-            <div class="nav-bottom"><a class="nav-item"><span class="ico">⚙</span>Configurações</a><a
-                    class="nav-item"><span class="ico">?</span>Central de ajuda</a></div>
-        </aside>
-        <main>
-            <header class="topbar"><button class="menu" id="menu">☰</button>
-                <div class="crumb" id="crumb">Visão geral</div>
-                <div class="top-actions"><button class="top-btn" title="Buscar">⌕</button><button class="top-btn"
-                        title="Notificações">♢<span class="dot"></span></button>
-                    <div class="user" id="userAvatar" title="Usuário conectado">AC</div><button class="logout-btn"
-                        id="logoutButton" title="Sair">↪</button>
-                </div>
-            </header>
-            <div class="content">
-                <section id="dashboard" class="page active-page">
-                    <div class="page-head">
-                        <div>
-                            <div class="eyebrow">Terça-feira, 6 de outubro</div>
-                            <h1>Bom dia, <span id="userName">sua empresa</span> 👋</h1>
-                            <p>Aqui está o resumo da operação de <strong id="dashboardCompanyName">sua empresa</strong>.</p><small id="userEmail" class="account-email"
-                                aria-label="E-mail da conta"></small>
-                        </div><button class="primary" id="newOs">+ Nova ordem de serviço</button>
-                    </div>
-                    <div class="cards four">
-                        <div class="card stat">
-                            <div><span>Receita no mês</span><strong>R$ 12.850</strong><small class="up">↑ 8,2% <i>vs.
-                                        mês anterior</i></small></div>
-                            <div class="stat-icon green">R$</div>
-                        </div>
-                        <div class="card stat">
-                            <div><span>Serviços hoje</span><strong>8</strong><small class="up">↑ 14% <i>vs. semana
-                                        passada</i></small></div>
-                            <div class="stat-icon blue">⌁</div>
-                        </div>
-                        <div class="card stat">
-                            <div><span>Em andamento</span><strong>3</strong><small>2 técnicos em campo</small></div>
-                            <div class="stat-icon orange">◷</div>
-                        </div>
-                        <div class="card stat">
-                            <div><span>A receber</span><strong>R$ 3.420</strong><small>7 cobranças pendentes</small>
-                            </div>
-                            <div class="stat-icon red">!</div>
-                        </div>
-                    </div>
-                    <div class="dashboard-grid">
-                        <div class="card">
-                            <div class="card-head">
-                                <div>
-                                    <h2>Agenda de hoje</h2>
-                                    <p>Seus próximos atendimentos</p>
-                                </div><button class="link" data-page="agenda">Ver agenda →</button>
-                            </div>
-                            <div class="service-list">
-                                <div class="service">
-                                    <div class="service-time">08:00</div>
-                                    <div class="service-main"><b>Manutenção preventiva</b><span>João da Silva · LG Split
-                                            12.000 BTUs</span></div>
-                                    <div class="money">R$ 250</div><label class="badge blue">Em andamento</label>
-                                </div>
-                                <div class="service">
-                                    <div class="service-time">10:30</div>
-                                    <div class="service-main"><b>Instalação de 2 equipamentos</b><span>Clínica Saúde+ ·
-                                            2× Midea 18.000 BTUs</span></div>
-                                    <div class="money">R$ 1.800</div><label class="badge gray">Agendado</label>
-                                </div>
-                                <div class="service">
-                                    <div class="service-time">14:00</div>
-                                    <div class="service-main"><b>Higienização</b><span>Mariana Costa · Samsung WindFree
-                                            9.000 BTUs</span></div>
-                                    <div class="money">R$ 180</div><label class="badge gray">Agendado</label>
-                                </div>
-                                <div class="service">
-                                    <div class="service-time">16:30</div>
-                                    <div class="service-main"><b>Reparo — não está gelando</b><span>Ricardo Mendes ·
-                                            Gree 18.000 BTUs</span></div>
-                                    <div class="money">R$ 320</div><label class="badge orange">Aguardando</label>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="card alerts">
-                            <div class="card-head">
-                                <div>
-                                    <h2>Requer sua atenção</h2>
-                                    <p>Oportunidades e pendências</p>
-                                </div>
-                            </div>
-                            <div class="alert">
-                                <div class="alert-icon orange">$</div>
-                                <div><b>7 pagamentos pendentes</b><span>R$ 3.420 em aberto</span></div><button
-                                    class="link" data-page="financeiro">Cobrar</button>
-                            </div>
-                            <div class="alert">
-                                <div class="alert-icon purple">↻</div>
-                                <div><b>12 manutenções próximas</b><span>Clientes para contatar</span></div><button
-                                    class="link" data-page="clientes">Ver</button>
-                            </div>
-                            <div class="alert">
-                                <div class="alert-icon blue">✓</div>
-                                <div><b>3 orçamentos aguardando</b><span>R$ 2.750 em propostas</span></div><button
-                                    class="link">Abrir</button>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="lower">
-                        <div class="card">
-                            <div class="card-head">
-                                <div>
-                                    <h2>Receita mensal</h2>
-                                    <p>Evolução dos últimos 6 meses</p>
-                                </div><button class="secondary">2026 ▾</button>
-                            </div>
-                            <div class="chart-wrap">
-                                <div class="chart">
-                                    <div class="bar-col"><i class="bar" style="height:45%"></i><label>Mai</label></div>
-                                    <div class="bar-col"><i class="bar" style="height:57%"></i><label>Jun</label></div>
-                                    <div class="bar-col"><i class="bar" style="height:51%"></i><label>Jul</label></div>
-                                    <div class="bar-col"><i class="bar" style="height:69%"></i><label>Ago</label></div>
-                                    <div class="bar-col"><i class="bar" style="height:64%"></i><label>Set</label></div>
-                                    <div class="bar-col"><i class="bar" style="height:89%"></i><label>Out</label></div>
-                                </div>
-                                <div class="legend"><span>Faturamento acumulado</span><b>R$ 62.430</b></div>
-                            </div>
-                        </div>
-                        <div class="card">
-                            <div class="card-head">
-                                <div>
-                                    <h2>Clientes recentes</h2>
-                                    <p><span id="dashboardClientCount">0</span> <span id="dashboardClientCountLabel">clientes cadastrados</span></p>
-                                </div><button class="link" data-page="clientes">Ver todos →</button>
-                            </div>
-                            <div class="people" id="dashboardRecentClients"></div>
-                        </div>
-                    </div>
-                    <div class="kpi-banner">
-                        <div class="star">✦</div>
-                        <div>
-                            <h3>Você está no controle</h3>
-                            <p>92% dos serviços deste mês foram concluídos no prazo.</p>
-                        </div><strong>92% <span class="small">no prazo</span></strong>
-                    </div>
-                </section>
-                <section id="clientes" class="page">
-                    <div class="page-head">
-                        <div>
-                            <div class="eyebrow">Relacionamento</div>
-                            <h1>Clientes</h1>
-                            <p>Centralize contatos, equipamentos e histórico de atendimento.</p>
-                        </div><button class="primary" id="newClientButton" type="button">+ Novo cliente</button>
-                    </div>
-                    <div class="toolbar">
-                        <label class="search" for="clientSearch">⌕ <input id="clientSearch" type="search" placeholder="Buscar por nome, documento, telefone ou e-mail" aria-label="Buscar clientes"></label>
-                    </div>
-                    <div class="card table-card">
-                        <table id="clientsTable">
-                            <thead>
-                                <tr>
-                                    <th>Cliente</th>
-                                    <th>Telefone</th>
-                                    <th>Endereço</th>
-                                    <th>Ações</th>
-                                </tr>
-                            </thead>
-                            <tbody id="clientsTableBody"></tbody>
-                        </table>
-                        <div class="client-empty" id="clientsEmpty" hidden>
-                            <div class="client-empty-icon">♙</div>
-                            <h2 id="clientsEmptyTitle">Sua lista de clientes começa aqui</h2>
-                            <p id="clientsEmptyText">Cadastre seu primeiro cliente para manter contatos e informações importantes organizados.</p>
-                            <button class="primary" id="emptyNewClientButton" type="button">+ Cadastrar primeiro cliente</button>
-                        </div>
-                    </div>
-                </section>
-                <section id="equipamentos" class="page">
-                    <div class="page-head">
-                        <div>
-                            <div class="eyebrow">Patrimônio técnico</div>
-                            <h1>Equipamentos</h1>
-                            <p>Tenha o histórico de cada ar-condicionado na palma da mão.</p>
-                        </div><button class="primary">+ Novo equipamento</button>
-                    </div>
-                    <div class="cards four">
-                        <div class="card stat">
-                            <div><span>Total cadastrados</span><strong>184</strong><small>↑ 12 este mês</small></div>
-                            <div class="stat-icon blue">❄</div>
-                        </div>
-                        <div class="card stat">
-                            <div><span>Preventivas próximas</span><strong>12</strong><small>Próximos 30 dias</small>
-                            </div>
-                            <div class="stat-icon orange">↻</div>
-                        </div>
-                        <div class="card stat">
-                            <div><span>Em garantia</span><strong>38</strong><small>Equipamentos</small></div>
-                            <div class="stat-icon green">✓</div>
-                        </div>
-                        <div class="card stat">
-                            <div><span>Manutenção atrasada</span><strong>7</strong><small>Precisam de contato</small>
-                            </div>
-                            <div class="stat-icon red">!</div>
-                        </div>
-                    </div>
-                    <div class="card table-card" style="margin-top:18px">
-                        <table>
-                            <thead>
-                                <tr>
-                                    <th>Equipamento</th>
-                                    <th>Cliente</th>
-                                    <th>Local</th>
-                                    <th>Última manutenção</th>
-                                    <th>Próxima</th>
-                                    <th>Status</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <tr>
-                                    <td><b>LG Dual Inverter</b><small>Split · 12.000 BTUs</small></td>
-                                    <td>João da Silva</td>
-                                    <td>Quarto</td>
-                                    <td>02/04/2026</td>
-                                    <td>Hoje</td>
-                                    <td><span class="badge orange">Preventiva hoje</span></td>
-                                </tr>
-                                <tr>
-                                    <td><b>Samsung WindFree</b><small>Split · 9.000 BTUs</small></td>
-                                    <td>Mariana Costa</td>
-                                    <td>Sala</td>
-                                    <td>15/06/2026</td>
-                                    <td>15/12/2026</td>
-                                    <td><span class="badge green">Em dia</span></td>
-                                </tr>
-                                <tr>
-                                    <td><b>Midea Xtreme Save</b><small>Split · 18.000 BTUs</small></td>
-                                    <td>Clínica Saúde+</td>
-                                    <td>Recepção</td>
-                                    <td>20/03/2026</td>
-                                    <td>20/09/2026</td>
-                                    <td><span class="badge" style="background:#fff0f0;color:#c43f3f">Atrasada</span>
-                                    </td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
-                </section>
-                <section id="os" class="page">
-                    <div class="page-head">
-                        <div>
-                            <div class="eyebrow">Operação</div>
-                            <h1>Ordens de serviço</h1>
-                            <p>Acompanhe cada atendimento do agendamento ao pagamento.</p>
-                        </div><button class="primary" id="newOs2">+ Nova ordem de serviço</button>
-                    </div>
-                    <div class="kanban">
-                        <div class="kanban-col">
-                            <h3>Agendadas <span>2</span></h3>
-                            <article class="os-card"><b>#00128 · INSTALAÇÃO</b><strong>Clínica Saúde+</strong><small>02
-                                    out · 10:30</small><label>R$ 1.800</label></article>
-                            <article class="os-card"><b>#00129 · LIMPEZA</b><strong>Ricardo Mendes</strong><small>03 out
-                                    · 09:00</small><label>R$ 220</label></article>
-                        </div>
-                        <div class="kanban-col">
-                            <h3>Em andamento <span>3</span></h3>
-                            <article class="os-card"><b>#00125 · MANUTENÇÃO</b><strong>João da Silva</strong><small>Hoje
-                                    · 08:00 · Técnico: Carlos</small><label>R$ 250</label></article>
-                            <article class="os-card"><b>#00126 · REPARO</b><strong>Paulo Oliveira</strong><small>Hoje ·
-                                    13:30 · Técnico: Lucas</small><label>R$ 380</label></article>
-                        </div>
-                        <div class="kanban-col">
-                            <h3>Concluídas <span>5</span></h3>
-                            <article class="os-card"><b>#00124 · HIGIENIZAÇÃO</b><strong>Mariana
-                                    Costa</strong><small>Hoje · 07:30</small><label>R$ 180 · Pago</label></article>
-                            <article class="os-card"><b>#00123 · INSTALAÇÃO</b><strong>Loja Central</strong><small>30
-                                    set · 15:00</small><label>R$ 950 · Pago</label></article>
-                        </div>
-                    </div>
-                </section>
-                <section id="agenda" class="page">
-                    <div class="page-head">
-                        <div>
-                            <div class="eyebrow">Planejamento</div>
-                            <h1>Agenda</h1>
-                            <p>Organize atendimentos e visualize a carga da equipe.</p>
-                        </div><button class="primary" id="newOs3">+ Agendar serviço</button>
-                    </div>
-                    <div class="card calendar">
-                        <div class="calendar-head"><button>‹</button>
-                            <h2>Outubro 2026</h2><button>›</button>
-                        </div>
-                        <div class="week">
-                            <span>DOM</span><span>SEG</span><span>TER</span><span>QUA</span><span>QUI</span><span>SEX</span><span>SÁB</span>
-                        </div>
-                        <div class="days" id="calendarDays"></div>
-                    </div>
-                </section>
-                <section id="financeiro" class="page">
-                    <div class="page-head">
-                        <div>
-                            <div class="eyebrow">Resultado</div>
-                            <h1>Financeiro</h1>
-                            <p>Veja quanto entrou, quanto saiu e o que ainda falta receber.</p>
-                        </div><button class="primary">+ Lançamento</button>
-                    </div>
-                    <div class="cards four">
-                        <div class="card stat">
-                            <div><span>Receita no mês</span><strong>R$ 12.850</strong><small class="up">↑ 8,2%</small>
-                            </div>
-                            <div class="stat-icon green">R$</div>
-                        </div>
-                        <div class="card stat">
-                            <div><span>Despesas</span><strong>R$ 4.230</strong><small>33% da receita</small></div>
-                            <div class="stat-icon red">−</div>
-                        </div>
-                        <div class="card stat">
-                            <div><span>Resultado</span><strong>R$ 8.620</strong><small>Margem de 67%</small></div>
-                            <div class="stat-icon blue">✓</div>
-                        </div>
-                        <div class="card stat">
-                            <div><span>A receber</span><strong>R$ 3.420</strong><small>7 cobranças</small></div>
-                            <div class="stat-icon orange">!</div>
-                        </div>
-                    </div>
-                    <div class="card table-card" style="margin-top:18px">
-                        <div class="card-head">
-                            <div>
-                                <h2>Últimos lançamentos</h2>
-                                <p>Movimentações financeiras</p>
-                            </div>
-                        </div>
-                        <table>
-                            <thead>
-                                <tr>
-                                    <th>Descrição</th>
-                                    <th>Categoria</th>
-                                    <th>Data</th>
-                                    <th>Valor</th>
-                                    <th>Status</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <tr>
-                                    <td><b>OS #00124 — Higienização</b><small>Mariana Costa</small></td>
-                                    <td>Serviço</td>
-                                    <td>06/10/2026</td>
-                                    <td style="color:var(--green);font-weight:800">+ R$ 180</td>
-                                    <td><span class="badge green">Recebido</span></td>
-                                </tr>
-                                <tr>
-                                    <td><b>Compra de materiais</b><small>Fornecedor Clima Parts</small></td>
-                                    <td>Materiais</td>
-                                    <td>05/10/2026</td>
-                                    <td style="color:var(--red);font-weight:800">− R$ 620</td>
-                                    <td><span class="badge green">Pago</span></td>
-                                </tr>
-                                <tr>
-                                    <td><b>OS #00125 — Manutenção</b><small>João da Silva</small></td>
-                                    <td>Serviço</td>
-                                    <td>06/10/2026</td>
-                                    <td>R$ 250</td>
-                                    <td><span class="badge orange">Pendente</span></td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
-                </section>
-            </div>
-        </main>
-    </div>
-    <div class="modal" id="modal">
-        <div class="modal-box"><button class="close" id="close">×</button>
-            <h2>Nova ordem de serviço</h2>
-            <p>Cadastre um atendimento em poucos segundos.</p>
-            <form id="osForm"><label>Cliente<input required placeholder="Nome do cliente"></label>
-                <div class="form-row"><label>Serviço<select>
-                            <option>Manutenção preventiva</option>
-                            <option>Higienização</option>
-                            <option>Instalação</option>
-                            <option>Reparo</option>
-                        </select></label><label>Valor<input placeholder="R$ 0,00"></label></div>
-                <div class="form-row"><label>Data<input type="date"></label><label>Horário<input type="time"></label>
-                </div><label>Observações<textarea
-                        placeholder="Diagnóstico, materiais, detalhes..."></textarea></label><button
-                    class="primary full">Criar ordem de serviço</button>
-            </form>
-        </div>
-    </div>
-    <div class="modal" id="clientModal" aria-hidden="true">
-        <div class="modal-box client-modal" role="dialog" aria-modal="true" aria-labelledby="clientModalTitle">
-            <button class="close" id="closeClientModal" type="button" aria-label="Fechar">×</button>
-            <h2 id="clientModalTitle">Novo cliente</h2>
-            <p id="clientModalDescription">Informe os dados para adicionar à sua carteira.</p>
-            <form id="clientForm" novalidate>
-                <label>Nome completo / Razão social <b>*</b><input id="clientName" name="name" required maxlength="120" autocomplete="name" placeholder="Ex.: Ana Souza ou Empresa Ltda."></label>
-                <div class="form-row">
-                    <label>CPF/CNPJ<input id="clientDocument" name="document" inputmode="numeric" maxlength="18" placeholder="000.000.000-00"></label>
-                    <label>Telefone<input id="clientPhone" name="phone" type="tel" inputmode="tel" maxlength="15" placeholder="(00) 00000-0000"></label>
-                </div>
-                <label>E-mail<input id="clientEmail" name="email" type="email" maxlength="160" autocomplete="email" placeholder="cliente@email.com"></label>
-                <label>Endereço<input id="clientAddress" name="address" maxlength="200" autocomplete="street-address" placeholder="Rua, número, bairro, cidade"></label>
-                <label>Observações<textarea id="clientNotes" name="notes" maxlength="1000" placeholder="Informações importantes sobre este cliente"></textarea></label>
-                <div class="client-details" id="clientDetails" hidden></div>
-                <div class="client-form-message" id="clientFormMessage" role="alert" aria-live="polite"></div>
-                <div class="client-modal-actions">
-                    <button class="secondary" id="cancelClientModal" type="button">Cancelar</button>
-                    <button class="primary" id="saveClientButton" type="submit">Salvar cliente</button>
-                </div>
-            </form>
-        </div>
-    </div>
-    <script src="js/script.js" defer></script>
-    <script src="js/dashboard.js" defer></script>
-    <script src="js/clients.js" defer></script>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Navegação principal">
+      <a class="brand" href="#dashboard"><span class="brand-symbol">g</span><span class="brand-name" data-brand>Gestão Clara</span></a>
+      <div class="workspace-card"><span class="workspace-avatar" id="companyAvatar">HC</span><span class="workspace-copy"><strong id="companyName">Sua empresa</strong><small id="companyMeta">Espaço de trabalho</small></span><span class="workspace-chevron">⌄</span></div>
+      <span class="nav-caption">ESPAÇO DE TRABALHO</span>
+      <nav class="main-nav">
+        <a class="nav-link is-active" href="#dashboard" data-page="dashboard"><span>⌂</span>Visão geral</a>
+        <a class="nav-link" href="#contacts" data-page="contacts"><span>♙</span>Contatos</a>
+        <a class="nav-link" href="#catalog" data-page="catalog"><span>▦</span>Catálogo</a>
+        <a class="nav-link" href="#operations" data-page="operations"><span>◷</span>Operações</a>
+        <a class="nav-link" href="#tasks" data-page="tasks"><span>□</span>Tarefas e agenda</a>
+        <a class="nav-link" href="#finance" data-page="finance"><span>↗</span>Financeiro</a>
+        <a class="nav-link" href="#reports" data-page="reports"><span>▥</span>Relatórios</a>
+      </nav>
+      <div class="sidebar-bottom"><a class="nav-link" href="#settings" data-page="settings"><span>⚙</span>Configurações</a><div class="sidebar-note"><span class="note-dot"></span><span><strong>Seu espaço, seu jeito</strong><small>Adapte módulos e categorias</small></span></div></div>
+    </aside>
+    <main class="main-area">
+      <header class="topbar"><button id="menuToggle" class="icon-button menu-toggle" type="button" aria-label="Abrir navegação">☰</button><div class="breadcrumb"><span>Workspace</span><b>/</b><strong id="breadcrumbCurrent">Visão geral</strong></div><div class="topbar-actions"><span class="demo-chip" id="demoChip" hidden>DEMONSTRAÇÃO</span><button class="icon-button" id="todayButton" type="button" aria-label="Data de hoje">◷</button><div class="user-badge" id="userAvatar" title="Usuário conectado">AC</div><button class="icon-button logout-button" id="logoutButton" type="button" title="Sair" aria-label="Sair">↗</button></div></header>
+      <div class="content-area">
+        <section class="page is-visible" id="dashboard" data-title="Visão geral">
+          <div class="welcome-row"><div><div class="date-kicker" id="todayLabel"></div><h1>Olá, <span id="userName">por aqui</span> <span class="wave">✳</span></h1><p>Acompanhe o que está acontecendo na sua empresa.</p></div><button class="button button-primary" data-new="operations">＋ Nova operação</button></div>
+          <div class="metric-grid">
+            <article class="metric-card"><div class="metric-top"><span>Receitas do mês</span><span class="metric-icon mint">↗</span></div><strong data-metric="income">R$ 0,00</strong><small>Movimentações recebidas no período</small></article>
+            <article class="metric-card"><div class="metric-top"><span>Despesas do mês</span><span class="metric-icon rose">↘</span></div><strong data-metric="expense">R$ 0,00</strong><small>Despesas pagas no período</small></article>
+            <article class="metric-card"><div class="metric-top"><span>Resultado do mês</span><span class="metric-icon lavender">◈</span></div><strong data-metric="result">R$ 0,00</strong><small>Receitas menos despesas pagas</small></article>
+            <article class="metric-card"><div class="metric-top"><span>A receber</span><span class="metric-icon amber">⌁</span></div><strong data-metric="receivable">R$ 0,00</strong><small>Valores em aberto</small></article>
+          </div>
+          <div class="overview-grid">
+            <article class="panel revenue-panel"><div class="panel-heading"><div><span class="section-eyebrow">DESEMPENHO</span><h2>Movimentação financeira</h2><p>Entradas e saídas nos últimos seis meses</p></div><span class="period-pill">6 meses</span></div><div class="chart-legend"><span><i class="legend-income"></i>Receitas</span><span><i class="legend-expense"></i>Despesas</span></div><div class="bar-chart" id="overviewChart" aria-label="Gráfico de receitas e despesas"></div></article>
+            <article class="panel attention-panel"><div class="panel-heading"><div><span class="section-eyebrow">ACOMPANHAMENTO</span><h2>Visão da operação</h2><p>Resumo do trabalho em aberto</p></div></div><div class="quick-stats"><div><span class="quick-icon blue">◷</span><span><small>Operações em andamento</small><strong data-metric="activeOperations">0</strong></span></div><div><span class="quick-icon orange">□</span><span><small>Tarefas pendentes</small><strong data-metric="pendingTasks">0</strong></span></div><div><span class="quick-icon purple">♙</span><span><small>Novos contatos no mês</small><strong data-metric="newContacts">0</strong></span></div><div><span class="quick-icon green">↙</span><span><small>A pagar</small><strong data-metric="payable">R$ 0,00</strong></span></div></div></article>
+          </div>
+          <div class="overview-grid lower-grid"><article class="panel"><div class="panel-heading"><div><span class="section-eyebrow">ATUALIZAÇÕES</span><h2>Atividade recente</h2><p>Últimos registros da sua empresa</p></div></div><div class="activity-list" id="recentActivity"></div></article><article class="panel"><div class="panel-heading"><div><span class="section-eyebrow">PRÓXIMOS PASSOS</span><h2>Tarefas próximas</h2><p>O que precisa da sua atenção</p></div><button class="text-button" data-page="tasks">Ver agenda →</button></div><div class="upcoming-list" id="upcomingTasks"></div></article></div>
+        </section>
+        <section class="page" id="contacts" data-title="Contatos"><div class="page-heading"><div><span class="section-eyebrow">RELACIONAMENTO</span><h1>Contatos</h1><p>Organize clientes, fornecedores, parceiros e pessoas importantes.</p></div><button class="button button-primary" data-new="contacts">＋ Novo contato</button></div><article class="panel table-panel"><div class="table-toolbar"><label class="search-box"><span>⌕</span><input data-search="contacts" type="search" placeholder="Buscar contatos" aria-label="Buscar contatos"></label><label class="filter-select"><span class="sr-only">Categoria</span><select data-filter="contacts"><option value="">Todas as categorias</option></select></label></div><div class="table-scroll"><table><thead><tr><th>Contato</th><th>Categoria</th><th>Telefone</th><th>E-mail</th><th></th></tr></thead><tbody id="contactsRows"></tbody></table></div><div class="empty-state" id="contactsEmpty" hidden><span>♙</span><strong>Nenhum contato por aqui</strong><p>Cadastre contatos e organize o relacionamento com sua empresa.</p><button class="button button-secondary" data-new="contacts">Adicionar contato</button></div></article></section>
+        <section class="page" id="catalog" data-title="Catálogo"><div class="page-heading"><div><span class="section-eyebrow">ITENS DA EMPRESA</span><h1>Catálogo</h1><p>Cadastre produtos, serviços, materiais e recursos da sua operação.</p></div><button class="button button-primary" data-new="catalog">＋ Novo item</button></div><article class="panel table-panel"><div class="table-toolbar"><label class="search-box"><span>⌕</span><input data-search="catalog" type="search" placeholder="Buscar itens" aria-label="Buscar itens"></label><label class="filter-select"><span class="sr-only">Categoria</span><select data-filter="catalog"><option value="">Todas as categorias</option></select></label></div><div class="table-scroll"><table><thead><tr><th>Item</th><th>Categoria</th><th>Código</th><th>Unidade</th><th>Preço</th><th></th></tr></thead><tbody id="catalogRows"></tbody></table></div><div class="empty-state" id="catalogEmpty" hidden><span>▦</span><strong>Seu catálogo começa aqui</strong><p>Adicione os itens que sua empresa vende ou utiliza.</p><button class="button button-secondary" data-new="catalog">Adicionar item</button></div></article></section>
+        <section class="page" id="operations" data-title="Operações"><div class="page-heading"><div><span class="section-eyebrow">FLUXO DE TRABALHO</span><h1>Operações</h1><p>Acompanhe pedidos, projetos, atendimentos e processos internos.</p></div><button class="button button-primary" data-new="operations">＋ Nova operação</button></div><article class="panel table-panel"><div class="table-toolbar"><label class="search-box"><span>⌕</span><input data-search="operations" type="search" placeholder="Buscar operações" aria-label="Buscar operações"></label><label class="filter-select"><span class="sr-only">Status</span><select data-filter="operations"><option value="">Todos os status</option></select></label></div><div class="table-scroll"><table><thead><tr><th>Operação</th><th>Tipo</th><th>Contato</th><th>Responsável</th><th>Prazo</th><th>Status</th><th>Valor</th><th></th></tr></thead><tbody id="operationsRows"></tbody></table></div><div class="empty-state" id="operationsEmpty" hidden><span>◷</span><strong>Nenhuma operação cadastrada</strong><p>Crie operações para acompanhar diferentes fluxos de trabalho.</p><button class="button button-secondary" data-new="operations">Criar operação</button></div></article></section>
+        <section class="page" id="tasks" data-title="Tarefas e agenda"><div class="page-heading"><div><span class="section-eyebrow">ROTINA E PRAZOS</span><h1>Tarefas e agenda</h1><p>Organize compromissos, atividades e próximos prazos.</p></div><button class="button button-primary" data-new="tasks">＋ Nova tarefa</button></div><div class="task-layout"><article class="panel calendar-panel"><div class="panel-heading"><div><span class="section-eyebrow">CALENDÁRIO</span><h2 id="calendarMonth">Agenda</h2></div><div class="calendar-controls"><button class="icon-button" id="previousMonth" aria-label="Mês anterior">‹</button><button class="icon-button" id="nextMonth" aria-label="Próximo mês">›</button></div></div><div class="calendar-grid" id="calendarGrid"></div></article><article class="panel"><div class="panel-heading"><div><span class="section-eyebrow">LISTA DE ATIVIDADES</span><h2>Tarefas</h2><p>Marque uma atividade como concluída ao finalizar.</p></div></div><div class="task-list" id="taskRows"></div><div class="empty-state" id="tasksEmpty" hidden><span>□</span><strong>Sem tarefas pendentes</strong><p>Adicione uma tarefa ou compromisso para começar.</p></div></article></div></section>
+        <section class="page" id="finance" data-title="Financeiro"><div class="page-heading"><div><span class="section-eyebrow">CONTROLE FINANCEIRO</span><h1>Financeiro</h1><p>Registre entradas e saídas, acompanhe vencimentos e pagamentos.</p></div><button class="button button-primary" data-new="transactions">＋ Novo lançamento</button></div><div class="metric-grid finance-metrics"><article class="metric-card"><div class="metric-top"><span>Receitas recebidas</span><span class="metric-icon mint">↗</span></div><strong data-metric="financeIncome">R$ 0,00</strong><small>No mês atual</small></article><article class="metric-card"><div class="metric-top"><span>Despesas pagas</span><span class="metric-icon rose">↘</span></div><strong data-metric="financeExpense">R$ 0,00</strong><small>No mês atual</small></article><article class="metric-card"><div class="metric-top"><span>Contas a receber</span><span class="metric-icon amber">⌁</span></div><strong data-metric="receivable">R$ 0,00</strong><small>Lançamentos pendentes</small></article><article class="metric-card"><div class="metric-top"><span>Contas a pagar</span><span class="metric-icon lavender">⌁</span></div><strong data-metric="payable">R$ 0,00</strong><small>Lançamentos pendentes</small></article></div><article class="panel table-panel"><div class="table-toolbar"><label class="search-box"><span>⌕</span><input data-search="transactions" type="search" placeholder="Buscar lançamentos" aria-label="Buscar lançamentos"></label><label class="filter-select"><span class="sr-only">Tipo</span><select data-filter="transactions"><option value="">Todos os lançamentos</option><option value="income">Receitas</option><option value="expense">Despesas</option></select></label></div><div class="table-scroll"><table><thead><tr><th>Descrição</th><th>Categoria</th><th>Contato</th><th>Vencimento</th><th>Tipo</th><th>Valor</th><th>Situação</th><th></th></tr></thead><tbody id="transactionsRows"></tbody></table></div><div class="empty-state" id="transactionsEmpty" hidden><span>↗</span><strong>Nenhuma movimentação registrada</strong><p>Adicione receitas e despesas para acompanhar o financeiro.</p><button class="button button-secondary" data-new="transactions">Adicionar lançamento</button></div></article></section>
+        <section class="page" id="reports" data-title="Relatórios"><div class="page-heading"><div><span class="section-eyebrow">VISÃO CONSOLIDADA</span><h1>Relatórios</h1><p>Resumo das movimentações e atividades registradas.</p></div><span class="period-pill" id="reportPeriod"></span></div><div class="report-grid"><article class="panel report-card"><span class="section-eyebrow">RESULTADO FINANCEIRO</span><h2 data-metric="result">R$ 0,00</h2><p>Receitas recebidas menos despesas pagas no mês.</p></article><article class="panel report-card"><span class="section-eyebrow">OPERAÇÕES ATIVAS</span><h2 data-metric="activeOperations">0</h2><p>Operações em andamento e aguardando.</p></article><article class="panel report-card"><span class="section-eyebrow">TAREFAS CONCLUÍDAS</span><h2 data-metric="completedTasks">0</h2><p>Atividades finalizadas neste mês.</p></article><article class="panel"><div class="panel-heading"><div><span class="section-eyebrow">MOVIMENTAÇÃO POR MÊS</span><h2>Receitas e despesas</h2></div></div><div class="bar-chart report-chart" id="reportChart"></div></article><article class="panel"><div class="panel-heading"><div><span class="section-eyebrow">DISTRIBUIÇÃO</span><h2>Operações por status</h2></div></div><div class="status-report" id="statusReport"></div></article></div></section>
+        <section class="page" id="settings" data-title="Configurações"><div class="page-heading"><div><span class="section-eyebrow">PERSONALIZAÇÃO</span><h1>Configurações</h1><p>Adapte os dados e os módulos ao funcionamento da sua empresa.</p></div></div><div class="settings-grid"><article class="panel settings-panel"><div class="panel-heading"><div><span class="section-eyebrow">EMPRESA</span><h2>Informações da empresa</h2><p>O segmento é informativo e não altera as regras do sistema.</p></div></div><form id="companySettingsForm" class="settings-form"><label>Nome da empresa<input name="company" required maxlength="120"></label><label>Segmento de atuação<input name="industry" maxlength="100" placeholder="Opcional"></label><label>CPF ou CNPJ<input name="cnpj" maxlength="20" placeholder="Opcional"></label><label>Telefone<input name="phone" type="tel" maxlength="20" placeholder="Opcional"></label><button class="button button-primary" type="submit">Salvar informações</button></form></article><article class="panel settings-panel"><div class="panel-heading"><div><span class="section-eyebrow">MÓDULOS</span><h2>Seu espaço de trabalho</h2><p>Ative somente as áreas que fazem sentido para sua rotina.</p></div></div><div class="module-toggles" id="moduleToggles"></div></article><article class="panel settings-panel settings-wide"><div class="panel-heading"><div><span class="section-eyebrow">VOCABULÁRIO DA EMPRESA</span><h2>Categorias e fluxos</h2><p>Digite uma opção por linha. As opções são usadas nos formulários.</p></div></div><form id="categoriesForm" class="category-form"><label>Categorias de contatos<textarea name="contactCategories" rows="4"></textarea></label><label>Categorias do catálogo<textarea name="catalogCategories" rows="4"></textarea></label><label>Tipos de operação<textarea name="operationTypes" rows="4"></textarea></label><label>Status das operações<textarea name="operationStatuses" rows="4"></textarea></label><label>Categorias financeiras<textarea name="financeCategories" rows="4"></textarea></label><button class="button button-primary" type="submit">Salvar opções</button></form></article><article class="panel settings-panel"><div class="panel-heading"><div><span class="section-eyebrow">CONTA</span><h2>Dados e armazenamento</h2></div></div><p class="security-note">Esta versão salva os dados neste navegador. O acesso e o LocalStorage servem para demonstração e não oferecem proteção de dados de produção.</p></article></div></section>
+      </div>
+    </main>
+  </div>
+  <div class="modal-backdrop" id="recordModal" aria-hidden="true"><section class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><button class="modal-close" type="button" data-close aria-label="Fechar">×</button><div class="modal-kicker" id="modalKicker">NOVO REGISTRO</div><h2 id="modalTitle">Novo registro</h2><p id="modalDescription">Preencha os dados abaixo.</p><form id="recordForm" class="record-form"></form></section></div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="js/app.js" defer></script>
 </body>
-
 </html>
