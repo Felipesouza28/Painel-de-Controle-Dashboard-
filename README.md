@@ -1,6 +1,6 @@
-# Gestão Clara — demonstração de gestão empresarial
+# Orbe — demonstração de gestão empresarial
 
-Aplicação estática em HTML, CSS e JavaScript puro para organizar dados e rotinas de diferentes tipos de empresa. O nome provisório do produto e as configurações padrão ficam centralizados em `js/data-store.js`.
+Aplicação estática em HTML, CSS e JavaScript puro para organizar dados e rotinas de diferentes tipos de empresa. A identidade padrão do produto fica centralizada em `js/data-store.js`.
 
 ## Executar
 

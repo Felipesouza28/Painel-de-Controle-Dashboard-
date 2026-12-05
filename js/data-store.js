@@ -14,7 +14,7 @@
   });
 
   const demoDefaults = {
-    schemaVersion: 2, name: 'Alex Costa', company: 'Horizonte Soluções', cnpj: '', phone: '(11) 99999-0000', email: 'demo@gestaoclara.com',
+    schemaVersion: 2, name: 'Alex Costa', company: 'Horizonte Soluções', cnpj: '', phone: '(11) 99999-0000', email: 'demo@orbe.app',
     contacts: [
       { id: 'demo-contact-1', name: 'Marina Oliveira', category: 'Cliente', email: 'marina@example.com', phone: '(11) 98888-1234', document: '', address: '', notes: '', createdAt: new Date().toISOString() },
       { id: 'demo-contact-2', name: 'Ponto Norte Comércio', category: 'Fornecedor', email: 'contato@example.com', phone: '(11) 97777-4567', document: '', address: '', notes: '', createdAt: new Date().toISOString() },
@@ -85,7 +85,7 @@
   function saveActiveAccount(account) { if (isDemo()) localStorage.setItem(KEYS.demo, JSON.stringify(normalize(account))); else saveRegisteredAccount(account); }
   function update(mutator) { const account = getActiveAccount(); if (!account) return; mutator(account); saveActiveAccount(account); }
 
-  window.APP_CONFIG = { brand: 'Gestão Clara' };
+  window.APP_CONFIG = { brand: 'Orbe' };
   window.AccountStore = {
     getRegisteredAccount, getActiveAccount, isDemo,
     getCollection(name) { return getActiveAccount()?.[name] || []; },
